@@ -43,10 +43,9 @@ class Dashboard
         return await this.productprices.allTextContents();
     }
 
-    async gettotalproduct()
+     gettotalproduct()
     {
-         await  this.products.first().waitFor({state: 'visible'}); 
-         return await this.totalproduct.count();
+         return this.totalproduct;
     }
 
 }

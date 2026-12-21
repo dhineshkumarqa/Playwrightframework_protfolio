@@ -1,4 +1,3 @@
-# Playwrightframework_protfolio
 
 # Playwright Automation Framework
 

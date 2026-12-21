@@ -19,7 +19,7 @@ customfixture('TC02 Verify product prices displayed on dashboard', async({loginI
 
 customfixture('TC03 Verify total product count on dashboard', async({loginIndashboard})=>
 {
-    await expect(await loginIndashboard.gettotalproduct()).toHaveCount(3)
+    await expect(loginIndashboard.gettotalproduct()).toHaveCount(3)
 });
 
 customfixture('TC04 Verify product search functionality with valid product', async({loginIndashboard})=>
@@ -53,7 +53,7 @@ customfixture('TC07 Verify adding a product to cart', async({loginIndashboard})=
     const adidasproduct = await loginIndashboard.buttons.filter({hasText: 'ADIDAS ORIGINAL'});
     await adidasproduct.getByRole('button', {name:" Add To Cart"}).click();
     await expect(loginIndashboard.productsuccessmessage).toBeVisible();
-    await expect(loggedInDashboard.productsuccessmessage).toContainText('Product Added To Cart');
+    await expect(loginIndashboard.productsuccessmessage).toContainText('Product Added To Cart');
     await loginIndashboard.clickcart()
     await expect(loginIndashboard.cartproducts.getByRole('heading', {name:'ADIDAS ORIGINAL'})).toBeVisible();
     await expect(loginIndashboard.cartproducts.getByText(" MRP $ 11500")).toBeVisible()
@@ -66,11 +66,11 @@ customfixture('TC08 Verify cart contents after adding multiple products', async(
     const adidasproduct1 = await loginIndashboard.buttons.filter({hasText: 'ADIDAS ORIGINAL'});
     await adidasproduct1.getByRole('button', {name:" Add To Cart"}).click();
     await expect(loginIndashboard.productsuccessmessage).toBeVisible()
-    await expect(loggedInDashboard.productsuccessmessage).toContainText('Product Added To Cart');
+    await expect(loginIndashboard.productsuccessmessage).toContainText('Product Added To Cart');
     const zaracourt = await loginIndashboard.buttons.filter({hasText: 'ZARA COAT 3'});
     await zaracourt.getByRole('button', {name:" Add To Cart"}).click();
     await expect(loginIndashboard.productsuccessmessage).toBeVisible();
-    await expect(loggedInDashboard.productsuccessmessage).toContainText('Product Added To Cart');
+    await expect(loginIndashboard.productsuccessmessage).toContainText('Product Added To Cart');
     await loginIndashboard.clickcart()
     const adidas = loginIndashboard.cartproducts.filter({hasText : 'ADIDAS ORIGINAL'})
     const zara = loginIndashboard.cartproducts.filter({hasText : 'ZARA COAT 3'})

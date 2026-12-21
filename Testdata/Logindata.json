@@ -3,7 +3,7 @@
     {
         "sceanrio": "enteremailwithout@",
         "email": "dhinesh",
-        "password": "Dk@20secu@",
+        "password": "Dummy@123",
         "errorType": "invalidlogin",
         "errormessage": "*Enter Valid Email"
     },

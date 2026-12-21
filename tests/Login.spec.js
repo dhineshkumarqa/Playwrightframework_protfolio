@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { LoginPage } from '../PageObject/LoginPage.page';
+import { Dashboard } from '../PageObject/Dashboard.page.js';
 import { customfixture } from '../Fixtures/Customfixture.js';
 import logindata from '../Testdata/Logindata.json' with { type: 'json' };
 
@@ -21,6 +21,7 @@ test.describe('Testing login scenarios', () => {
         await expect(loginpage.headinglogin).toBeVisible();
         await loginpage.login(userEmail, userPassword);
         await expect(loginpage.page).toHaveTitle("Let's Shop");
+        await expect(new Dashboard(loginpage.page).home).toBeVisible();
 
     });
 
