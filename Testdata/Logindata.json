@@ -1,0 +1,38 @@
+ [
+
+    {
+        "sceanrio": "enteremailwithout@",
+        "email": "dhinesh",
+        "password": "Dk@20secu@",
+        "errorType": "invalidlogin",
+        "errormessage": "*Enter Valid Email"
+    },
+    {
+        "sceanrio": "enterwrongpassword",
+        "email": "dhinesh.kumaroii@gmail.com",
+        "password": "@@Awa",
+        "errorType": "wrongpassword",
+        "errormessage": "Incorrect email or password."
+    },
+    {
+        "sceanrio": "enterwrongemail",
+        "email": "dhinesh@gmail.com",
+        "password": "Dk@20secu@",
+        "errorType": "wrongemail",
+        "errormessage": "Incorrect email or password."
+    },
+    {
+        "sceanrio": "enteremptyemail",
+        "email": "",
+        "password": "@@Awa",
+        "errorType": "emptyemail",
+        "errormessage": "*Email is required"
+    },
+    {
+        "sceanrio": "enteremptypassword",
+        "email": "dhinesh.kumaroii@gmail.com",
+        "password": "",
+        "errorType": "emptypassword",
+        "errormessage": "*Password is required"
+    }
+]
