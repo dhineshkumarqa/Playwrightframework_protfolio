@@ -5,13 +5,16 @@ class Dashboard
         this.page = page
         this.home = page.getByRole('button', { name: 'HOME' });
         this.orders = page.getByRole('button', { name: 'ORDERS' });
-        this.cart = page.getByRole('button', { name: 'Cart' });
+        this.cart = page.getByRole('button', { name: 'Cart' }).first();
         this.signout = page.getByRole('button', { name: 'Sign Out' });
         this.products = page.locator('.card-body b')
         this.productprices = page.locator(".card-body div div")
         this.totalproduct = page.locator(".card")
         this.search =page.getByPlaceholder('search').last()
         this.buttons = page.locator(".card-body")
+        this.productheading = page.getByRole('heading', {name:'ADIDAS ORIGINAL'});
+        this.productsuccessmessage = page.locator("#toast-container .toast-message")
+        this.cartproducts = page.locator(".infoWrap")
     }
     async clickorders()
     {
@@ -45,8 +48,6 @@ class Dashboard
          await  this.products.first().waitFor({state: 'visible'}); 
          return await this.totalproduct.count();
     }
-
-
 
 }
 

@@ -85,7 +85,44 @@ customfixture('TC07 Verify product details after clicking View.', async({loginpa
     await loginpage.login(validlogin.email, validlogin.password);
     const adidasproduct = await dashboard.buttons.filter({hasText: 'ADIDAS ORIGINAL'});
     await adidasproduct.getByRole('button', { name: 'View' }).click();
-    await expect(dashboard.getByRole('heading', {name:'ADIDAS ORIGINAL'})).toBeVisible();
+    await expect(dashboard.productheading).toBeVisible();
+});
+
+customfixture('TC08 Verify adding a product to cart', async({loginpage, dashboard})=>
+{
     
+    await loginpage.url();
+    await expect(loginpage.page).toHaveTitle("Let's Shop");
+    await expect(loginpage.headinglogin).toBeVisible();
+    await loginpage.login(validlogin.email, validlogin.password);
+    const adidasproduct = await dashboard.buttons.filter({hasText: 'ADIDAS ORIGINAL'});
+    await adidasproduct.getByRole('button', {name:" Add To Cart"}).click();
+    await expect(dashboard.productsuccessmessage).toBeVisible();
+    await dashboard.clickcart()
+    await expect(dashboard.cartproducts.getByRole('heading', {name:'ADIDAS ORIGINAL'})).toBeVisible();
+    await expect(dashboard.cartproducts.getByText(" MRP $ 11500")).toBeVisible()
+});
+
+customfixture('TC09 Verify cart contents after adding multiple products', async({loginpage, dashboard})=>
+{
+    
+    await loginpage.url();
+    await expect(loginpage.page).toHaveTitle("Let's Shop");
+    await expect(loginpage.headinglogin).toBeVisible();
+    await loginpage.login(validlogin.email, validlogin.password);
+    const adidasproduct1 = await dashboard.buttons.filter({hasText: 'ADIDAS ORIGINAL'});
+    await adidasproduct1.getByRole('button', {name:" Add To Cart"}).click();
+    await expect(dashboard.productsuccessmessage).toBeVisible()
+    const zaracourt = await dashboard.buttons.filter({hasText: 'ZARA COAT 3'});
+    await zaracourt.getByRole('button', {name:" Add To Cart"}).click();
+    await expect(dashboard.productsuccessmessage).toBeVisible();
+    await dashboard.clickcart()
+    const adidas = dashboard.cartproducts.filter({hasText : 'ADIDAS ORIGINAL'})
+    const zara = dashboard.cartproducts.filter({hasText : 'ZARA COAT 3'})
+    await expect(adidas.getByRole('heading', {name:'ADIDAS ORIGINAL'})).toBeVisible();
+    await expect(adidas.getByText(" MRP $ 11500")).toBeVisible()
+    await expect(zara.getByRole('heading', {name:'ZARA COAT 3'})).toBeVisible();
+    await expect(zara.getByText(" MRP $ 11500")).toBeVisible()
     
 });
+
