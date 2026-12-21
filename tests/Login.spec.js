@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../PageObject/LoginPage.page';
+import { customfixture } from '../Fixtures/Customfixture.js';
 import logindata from '../Testdata/Logindata.json' with { type: 'json' };
 
 
@@ -15,53 +16,42 @@ if (!userEmail || !userPassword) {
 test.describe('Testing login scenarios', () => {
 
     // Positive login test
-    test('positive testing', async ({ page }) => {
+    customfixture ('positive testing', async ({ loginpage }) => {
 
-        const login = new LoginPage(page);
-
-        await login.url();
-
-        await expect(page).toHaveTitle("Let's Shop");
-        await expect(login.headinglogin).toBeVisible();
-
-        await login.login(userEmail, userPassword);
-        await expect(page).toHaveTitle("Let's Shop");
+        await expect(loginpage.headinglogin).toBeVisible();
+        await loginpage.login(userEmail, userPassword);
+        await expect(loginpage.page).toHaveTitle("Let's Shop");
 
     });
 
     // Data-driven negative login tests
     for (const data of logindata) {
 
-        test(data.sceanrio, async ({ page }) => {
+        customfixture(data.sceanrio, async ({ loginpage }) => {
 
-            const login = new LoginPage(page);
+            await expect(loginpage.headinglogin).toBeVisible();
 
-            await login.url();
-
-            await expect(page).toHaveTitle("Let's Shop");
-            await expect(login.headinglogin).toBeVisible();
-
-            await login.login(data.email, data.password);
+            await loginpage.login(data.email, data.password);
 
             let errorvalue;
 
             switch (data.errorType) {
 
                 case 'invalidlogin':
-                    errorvalue = login.emailwithouthashtag;
+                    errorvalue = loginpage.emailwithouthashtag;
                     break;
 
                 case 'wrongpassword':
                 case 'wrongemail':
-                    errorvalue = login.errormessage;
+                    errorvalue = loginpage.errormessage;
                     break;
 
                 case 'emptyemail':
-                    errorvalue = login.emptyemail;
+                    errorvalue = loginpage.emptyemail;
                     break;
 
                 case 'emptypassword':
-                    errorvalue = login.emptypassword;
+                    errorvalue = loginpage.emptypassword;
                     break;
 
                 default:

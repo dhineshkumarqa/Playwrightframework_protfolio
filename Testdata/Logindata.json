@@ -17,7 +17,7 @@
     {
         "sceanrio": "enterwrongemail",
         "email": "dhinesh@gmail.com",
-        "password": "Dk@20secu@",
+        "password": "Dummy@123",
         "errorType": "wrongemail",
         "errormessage": "Incorrect email or password."
     },
