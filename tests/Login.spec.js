@@ -1,10 +1,16 @@
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../PageObject/LoginPage.page';
-import validlogin from '../Testdata/ValidLogin.json' with { type: 'json' };
 import logindata from '../Testdata/Logindata.json' with { type: 'json' };
-import dotenv from 'dotenv';
 
-dotenv.config();
+
+const userEmail = process.env.USER_EMAIL;
+const userPassword = process.env.USER_PASSWORD;
+
+if (!userEmail || !userPassword) {
+        throw new Error(
+    'Set USER_EMAIL and USER_PASSWORD in the .env file before running login tests.'
+);
+}
 
 test.describe('Testing login scenarios', () => {
 
@@ -18,7 +24,7 @@ test.describe('Testing login scenarios', () => {
         await expect(page).toHaveTitle("Let's Shop");
         await expect(login.headinglogin).toBeVisible();
 
-        await login.login(validlogin.email, validlogin.password);
+        await login.login(userEmail, userPassword);
         await expect(page).toHaveTitle("Let's Shop");
 
     });
@@ -70,12 +76,7 @@ test.describe('Testing login scenarios', () => {
 
 test('Api login', async({request})=>
 {
-    const userEmail = process.env.USER_EMAIL;
-    const userPassword = process.env.USER_PASSWORD;
-
-    if (!userEmail || !userPassword) {
-        throw new Error('Set USER_EMAIL and USER_PASSWORD in the .env file before running the API login test.');
-    }
+    
 
     const loginPayload = { userEmail, userPassword };
     const response = await request.post('https://rahulshettyacademy.com/api/ecom/auth/login',
