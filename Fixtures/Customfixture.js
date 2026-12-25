@@ -1,6 +1,7 @@
 import {test,expect} from '@playwright/test'
 import {Dashboard} from '../PageObject/Dashboard.page'
 import { LoginPage } from '../PageObject/LoginPage.page';
+import {Cart} from '../PageObject/cart.page'
 
 const userEmail = process.env.USER_EMAIL;
 const userPassword = process.env.USER_PASSWORD;
@@ -23,5 +24,21 @@ export const customfixture = test.extend({
         await loginpage.login(userEmail, userPassword);
         await expect(dashboard.home).toBeVisible();
         await use(dashboard);
+    },
+
+    cart: async({page,loginIndashboard}, use) =>
+    {
+        const cart = new Cart(page);
+        const adidasproduct1 = loginIndashboard.buttons.filter({hasText: 'ADIDAS ORIGINAL'});
+        await adidasproduct1.getByRole('button', {name:"Add To Cart"}).click();
+        await expect(loginIndashboard.productsuccessmessage).toBeVisible()
+        await expect(loginIndashboard.productsuccessmessage).toContainText('Product Added To Cart');
+        const zaracourt = loginIndashboard.buttons.filter({hasText: 'ZARA COAT 3'});
+        await zaracourt.getByRole('button', {name:"Add To Cart"}).click();
+        await expect(loginIndashboard.productsuccessmessage).toBeVisible();
+        await expect(loginIndashboard.productsuccessmessage).toContainText('Product Added To Cart');
+        await loginIndashboard.clickcart()
+        await use(cart)
+
     }
 });

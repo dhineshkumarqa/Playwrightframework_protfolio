@@ -20,7 +20,7 @@ export default defineConfig
     use:
     {
         browserName : 'chromium',
-        headless: false,
+        headless: !!process.env.CI,
         screenshot: 'only-on-failure',
         trace:'retain-on-failure',
         video: 'retain-on-failure',
