@@ -76,7 +76,7 @@ customfixture("CH_07 — Verify Order Creation", async({checkout}) =>
     await expect(checkout.succesmessage).toHaveText('Order Placed Successfully')
     await expect(checkout.succesorderheading).toHaveText('Thankyou for the order.')
     await expect(checkout.orderID).toBeVisible();
-    orderID = await checkout.orderID.textContent().trim();
+    orderID = await checkout.orderID.textContent();
     expect(orderID).not.toBe('')
 
 })
