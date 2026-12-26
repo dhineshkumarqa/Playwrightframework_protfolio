@@ -1,3 +1,5 @@
+import cardDetails from '../Testdata/cardDetails.json' with { type: 'json' };
+
 class Checkout
 {
     constructor(page)
@@ -42,12 +44,12 @@ class Checkout
 
     async fillPersonalInformation()
     {
-        await this.creditCardNumber.fill('4111111111111111')
+        await this.creditCardNumber.fill(cardDetails.creditcardnumber)
         await this.expiryMonth.selectOption({index: 1})
         await this.expiryYear.selectOption({index: 1})
-        await this.cvvCode.fill('123')
-        await this.nameOnCard.fill('QA Test User')
-        await this.applyCoupon.fill('TESTCOUPON')
+        await this.cvvCode.fill(cardDetails.cvv)
+        await this.nameOnCard.fill(cardDetails.name)
+        await this.applyCoupon.fill(cardDetails.coupon)
     }
 
     async ordercreation()
